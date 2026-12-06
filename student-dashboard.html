@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - RuralLearn</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+    color: #183153;
+}
+
+header {
+    background: #173b68;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    font-size: 23px;
+}
+
+.logout {
+    background: #ffd34e;
+    color: #173b68;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin-bottom: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .emoji {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-block;
+    background: #1e5b9a;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.card a:hover {
+    background: #123b68;
+}
+
+.notice {
+    margin-top: 30px;
+    background: #fff5d9;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    background: #173b68;
+    color: white;
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎓 RuralLearn - Student Portal</h2>
+    <a href="login.html" class="logout"
+       onclick="logout()">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, Student! 👋</h1>
+        <p>Learn, explore and achieve your dreams.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>Study Notes</h3>
+            <p>Access subject-wise study materials.</p>
+            <a href="notes.html">View Notes</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎥</div>
+            <h3>Video Lessons</h3>
+            <p>Learn through educational videos.</p>
+            <a href="videos.html">Watch Videos</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>Online Quiz</h3>
+            <p>Test your knowledge and skills.</p>
+            <a href="quiz.html">Start Quiz</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>My Progress</h3>
+            <p>Check your learning progress.</p>
+            <a href="quiz.html">View Progress</a>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <h3>📢 Important Announcement</h3>
+        <p>Welcome to our Digital Learning Platform.
+        Keep learning and improve your knowledge every day!</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 RuralLearn | Digital Learning Platform
+    for Rural Government Schools</p>
+</footer>
+
+<script>
+function logout() {
+    alert("You have logged out successfully!");
+}
+</script>
+
+<body>
+<!-- TEACHER UPLOADED CONTENT -->
+
+<section style="padding:25px; max-width:1000px; margin:auto;">
+
+    <h2>📚 Study Notes</h2>
+    <div id="studentNotes"></div>
+
+    <hr>
+
+    <h2>🎥 Educational Videos</h2>
+    <div id="studentVideos"></div>
+
+    <hr>
+
+    <h2>📝 Online Quiz</h2>
+    <div id="studentQuizzes"></div>
+
+</section>
+
+<script>
+function loadStudentContent() {
+
+    // Display Notes
+    let notes = JSON.parse(localStorage.getItem("notes") || "[]");
+
+    let noteArea = document.getElementById("studentNotes");
+    noteArea.innerHTML = "";
+
+    notes.forEach(note => {
+        noteArea.innerHTML += `
+            <div style="padding:12px; background:white; margin:10px;
+                        border-radius:8px;">
+                <h3>${note.title}</h3>
+                <p>Subject: ${note.subject}</p>
+                <a href="${note.file}" target="_blank">
+                    View / Download Notes
+                </a>
+            </div>
+        `;
+    });
+
+    if (notes.length === 0) {
+        noteArea.innerHTML = "No notes uploaded yet.";
+    }
+
+    // Display Videos
+    let videos = JSON.parse(localStorage.getItem("videos") || "[]");
+
+    let videoArea = document.getElementById("studentVideos");
+    videoArea.innerHTML = "";
+
+    videos.forEach(video => {
+        videoArea.innerHTML += `
+            <div style="padding:12px; background:white; margin:10px;">
+                <h3>${video.title}</h3>
+                <a href="${video.url}" target="_blank">
+                    Watch Video
+                </a>
+            </div>
+        `;
+    });
+
+    if (videos.length === 0) {
+        videoArea.innerHTML = "No videos uploaded yet.";
+    }
+
+    // Display Quizzes
+    let quizzes = JSON.parse(localStorage.getItem("quizzes") || "[]");
+
+    let quizArea = document.getElementById("studentQuizzes");
+    quizArea.innerHTML = "";
+
+    quizzes.forEach((quiz, index) => {
+
+        let html = `
+            <div style="padding:15px; background:white;
+                        margin:12px; border-radius:8px;">
+                <h3>${index + 1}. ${quiz.question}</h3>
+        `;
+
+        quiz.options.forEach((option, i) => {
+            html += `
+                <p>
+                    <label>
+                    <input type="radio" name="question${index}"
+                           value="${i}">
+                    ${option}
+                    </label>
+                </p>
+            `;
+        });
+
+        html += `
+            <button onclick="checkAnswer(${index})">
+                Submit Answer
+            </button>
+            <p id="result${index}"></p>
+            </div>
+        `;
+
+        quizArea.innerHTML += html;
+    });
+
+    if (quizzes.length === 0) {
+        quizArea.innerHTML = "No quizzes available yet.";
+    }
+}
+
+// Check Quiz Answer
+function checkAnswer(index) {
+
+    let quizzes = JSON.parse(localStorage.getItem("quizzes") || "[]");
+
+    let selected = document.querySelector(
+        'input[name="question' + index + '"]:checked'
+    );
+
+    let result = document.getElementById("result" + index);
+
+    if (!selected) {
+        result.innerText = "Please select an answer!";
+        return;
+    }
+
+    if (Number(selected.value) === quizzes[index].answer) {
+        result.innerText = "Correct Answer! 🎉";
+    } else {
+        result.innerText = "Wrong Answer. Try again!";
+    }
+}
+
+loadStudentContent();
+</script>
+
+
+</html>

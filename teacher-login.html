@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Login - RuralLearn</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3ff;
+            text-align: center;
+            padding: 60px 15px;
+        }
+        .login-box {
+            background: white;
+            padding: 35px;
+            max-width: 380px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #bbb;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #1769c2;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>👩‍🏫 Teacher Login</h1>
+    <p>Welcome to RuralLearn</p>
+
+    <form onsubmit="teacherLogin(event)">
+        <input type="text" id="username"
+               placeholder="Teacher ID" required>
+
+        <input type="password" id="password"
+               placeholder="Password" required>
+
+        <br>
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+    <a href="index.html">Back to Home</a>
+</div>
+
+<script>
+function teacherLogin(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (username === "teacher" && password === "1234") {
+        sessionStorage.setItem("teacherLoggedIn", "true");
+        window.location.href = "teacher-dashboard.html";
+    } else {
+        document.getElementById("message").innerText =
+            "Invalid Teacher ID or Password!";
+    }
+}
+</script>
+
+</body>
+</html>

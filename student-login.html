@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login - RuralLearn</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef4ff;
+            text-align: center;
+            padding-top: 70px;
+        }
+
+        .login-box {
+            background: white;
+            width: 320px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #bbb;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #0879d1;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>🎓 Student Login</h2>
+    <p>Welcome to RuralLearn</p>
+
+    <form onsubmit="studentLogin(event)">
+        <input type="text" id="username"
+        placeholder="Enter Student Name" required>
+
+        <input type="password" id="password"
+        placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+function studentLogin(event) {
+    event.preventDefault();
+
+    let username =
+        document.getElementById("username").value;
+
+    let password =
+        document.getElementById("password").value;
+
+    if (username === "student" &&
+        password === "1234") {
+
+        window.location.href = "student-dashboard.html";
+
+    } else {
+        document.getElementById("message").innerHTML =
+        "Invalid username or password!";
+    }
+}
+</script>
+
+</body>
+</html>
